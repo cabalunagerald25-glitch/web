@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Letter</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    background: #fce4ec;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 70px 16px;
+    margin: 0;
+    color: #6b2140;
+}
+.envelope {
+    font-size: 150px;
+    cursor: pointer;
+    transition: transform .5s;
+    display: inline-block;
+}
+.envelope:hover { transform: scale(1.1); }
+.letter {
+    display: none;
+    background: #fff;
+    padding: 28px 22px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 380px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px #0002;
+    animation: appear .7s ease;
+}
+.letter img {
+    width: 200px;
+    max-width: 100%;
+    border-radius: 10px;
+}
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+}
+</style>
+</head>
+<body>
+<h2>You have a letter! 💌</h2>
+<div class="envelope" onclick="openLetter()" role="button" aria-label="Open letter">💌</div>
+<p>Click the envelope to open</p>
+<div class="letter" id="letter">
+    <h2>Dear You ❤️</h2>
+    <img src="picture.jpg" alt="Our Photo">
+    <h2>Dear You, 🥺</h2>
+    <p>Gusto ko lang sabihin na tara RG, miss na kita kalaro bb ☹️</p>
+    <p>From: girald 🫪</p>
+    <button onclick="closeLetter()">Close Letter</button>
+</div>
+<script>
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+}
+function closeLetter() {
+    document.getElementById("letter").style.display = "none";
+}
+</script>
+</body>
+</html>
